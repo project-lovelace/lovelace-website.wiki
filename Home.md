@@ -5,8 +5,12 @@ Welcome to the lovelace-website wiki!
 2. Log into the server: `ssh freebsd@<server_ip>`
 3. Set up a password for the root user: `su root` then `passwd`
 4. Set up a password for the freebsd user: as root, run `passwd freebsd` then `exit`
-4. Change default shell to tcsh: `chsh`
-5. Basic shell setup:
+5. Disable SSH access for the root user:
+    - open the SSHd condig: `sudo vim /etv/ssh/sshd_config`
+    - update the following line to read: `PermitRootLogin without-password`
+    - restart SSHd: `sudo service sshd restart`
+6. Change default shell to tcsh: `chsh`
+7. Basic shell setup:
     - get a starter shell config file: `cp /usr/share/skel/dot.cshrc ~/.cshrc`
     - open the shell config file: `vim ~/.cshrc`
     - choose a default editor (ex: vim, ee): `setenv  EDITOR  vim`
@@ -24,23 +28,23 @@ if ($term == "xterm" || $term == "vt100" \
           bindkey "\e[8~" end-of-line        # End rxvt
 endif
 ```
-6. Update shell config: `source ~/.cshrc`
-7. Check for base operating system updates: `sudo freebsd-update fetch install`, restarting with `sudo shutdown -r now` if kernel updates were installed
-8. Set up automatic checking for base operating system software updates:
+8. Update shell config: `source ~/.cshrc`
+9. Check for base operating system updates: `sudo freebsd-update fetch install`, restarting with `sudo shutdown -r now` if kernel updates were installed
+10. Set up automatic checking for base operating system software updates:
     - open the crontab file: `sudo vim /etc/crontab`
     - append the following line: `@daily root freebsd-update -t freebsd cron`
     - that will check for updates daily and notify the freebsd user
     - check for notifications with: `mail`
     - if there are updates available, install them with `sudo freebsd-update install`
     - remember to restart after kernel updates!
-9. Fetch the ports tree: `sudo portsnap fetch extract` (one-time setup)
-10. Check for package updates:
+11. Fetch the ports tree: `sudo portsnap fetch extract` (one-time setup)
+12. Check for package updates:
     - update the ports tree: `sudo portsnap fetch update`
     - fetch most recent package database information: `sudo pkg update`
     - run `pkg version -vRL=` for available package updates
     - check the notes before updating: `less /usr/ports/UPDATING`
     - proceed with updating packages: `sudo pkg upgrade`
-11. Package management:
+13. Package management:
     - finding packages: `pkg search <name>`
     - installing packages: `sudo pkg install <name>
     - after installing package a package, run `rehash` to update `PATH`
@@ -49,7 +53,7 @@ endif
     - removing unused dependencies: `sudo pkg autoremove`
     - list installed packages: `pkg info`
     - check for security vulnerabilities in installed packages: `pkg audit -F`
-12. Service management:
+14. Service management:
     - enabling services: `sudo sysrc <name>_enable=yes` (this will append to /etc/rc.conf)
     - to enable a service means auto-starting on boot, as well as allowing users to manually start it
     - starting services: `sudo service <name> start` (service must have been enabled first)
