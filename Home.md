@@ -33,5 +33,21 @@ endif
     - if there are updates available, install them with `sudo freebsd-update install`
     - remember to restart after kernel updates!
 9. Fetch the ports tree: `sudo portsnap fetch extract` (one-time setup)
-10. Update the ports tree: `sudo portsnap fetch update` (recurring update)
-11. Fetch most recent package database information: `sudo pkg update` (recurring update)
+10. Check for package updates:
+    - update the ports tree: `sudo portsnap fetch update`
+    - fetch most recent package database information: `sudo pkg update`
+    - run `pkg version -vRL=` for available package updates
+    - check the notes before updating: `less /usr/ports/UPDATING`
+    - proceed with updating packages: `sudo pkg upgrade`
+11. Package management:
+    - looking for packages: `pkg search <name>`
+    - installing packages: `sudo pkg install <name>
+    - after installing package a package, run `rehash` to update `PATH`
+    - removing packages: `sudo pkg delete <name>`
+    - removing orphaned packaged: `sudo pkg autoremove`
+    - list installed packages: `pkg info`
+    - check for security vulnerabilities in installed packages: `pkg audit -F`
+12. Service management:
+    - enabling services: `sudo sysrc <name>_enable=yes` (this will append to /etc/rc.conf)
+    - to enable a service means auto-starting on boot, as well as allowing users to manually start it
+    - starting services: `sudo service <name> start` (service must have been enabled first)
