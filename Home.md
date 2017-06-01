@@ -1,7 +1,7 @@
 Welcome to the lovelace-website wiki!
 
-## Setting up a FreeBSD server from scratch
-1. Create a FreeBSD 11.0 server on DigitalOcean.
+## Setting up a FreeBSD server on DigitalOcean
+1. Create a FreeBSD 11.0 server on DigitalOcean
 2. Log into the server: `ssh freebsd@<server_ip>`
 3. Set up a password for the root user: `su root` then `passwd`
 4. Set up a password for the freebsd user: as root, run `passwd freebsd` then `exit`
@@ -55,5 +55,5 @@ endif
     - check for security vulnerabilities in installed packages: `pkg audit -F`
 14. Service management:
     - enabling services: `sudo sysrc <name>_enable=yes` (this will append to /etc/rc.conf)
-    - to enable a service means auto-starting on boot, as well as allowing users to manually start it
+    - to enable a service means auto-starting on boot, as well as allowing users to start it
     - starting services: `sudo service <name> start` (service must have been enabled first)
