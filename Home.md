@@ -3,7 +3,8 @@ Welcome to the lovelace-website wiki!
 ## Setting up a FreeBSD server from scratch
 1. Create a FreeBSD 11.0 server on DigitalOcean.
 2. Log into the server: `ssh freebsd@<server_ip>`
-3. Set up a root password: `sudo passwd`
+3. Set up a password for the root user: `su root` then `passwd`
+4. Set up a password for the freebsd user: as root, run `passwd freebsd` then `exit`
 4. Change default shell to tcsh: `chsh`
 5. Basic shell setup:
     - get a starter shell config file: `cp /usr/share/skel/dot.cshrc ~/.cshrc`
