@@ -40,11 +40,12 @@ endif
     - check the notes before updating: `less /usr/ports/UPDATING`
     - proceed with updating packages: `sudo pkg upgrade`
 11. Package management:
-    - looking for packages: `pkg search <name>`
+    - finding packages: `pkg search <name>`
     - installing packages: `sudo pkg install <name>
     - after installing package a package, run `rehash` to update `PATH`
+    - viewing package information: `pkg info <name>`
     - removing packages: `sudo pkg delete <name>`
-    - removing orphaned packaged: `sudo pkg autoremove`
+    - removing unused dependencies: `sudo pkg autoremove`
     - list installed packages: `pkg info`
     - check for security vulnerabilities in installed packages: `pkg audit -F`
 12. Service management:
