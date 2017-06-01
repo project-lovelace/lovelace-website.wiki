@@ -9,42 +9,35 @@ Welcome to the lovelace-website wiki!
     - open the SSHd condig: `sudo vim /etv/ssh/sshd_config`
     - update the following line to read: `PermitRootLogin without-password`
     - restart SSHd: `sudo service sshd restart`
-6. Change default shell to tcsh: `chsh`
-7. Basic shell setup:
-    - get a starter shell config file: `cp /usr/share/skel/dot.cshrc ~/.cshrc`
-    - open the shell config file: `vim ~/.cshrc`
-    - choose a default editor (ex: vim, ee): `setenv  EDITOR  vim`
-    - choose a default pager (ex: less): `setenv  PAGER   less`
-    - without closing the file, append the following to the bottom for navigation key support in the shell:
-```
-if ($term == "xterm" || $term == "vt100" \
-            || $term == "vt102" || $term !~ "con*") then
-          # bind keypad keys for console, vt100, vt102, xterm
-          bindkey "\e[1~" beginning-of-line  # Home
-          bindkey "\e[7~" beginning-of-line  # Home rxvt
-          bindkey "\e[2~" overwrite-mode     # Ins
-          bindkey "\e[3~" delete-char        # Delete
-          bindkey "\e[4~" end-of-line        # End
-          bindkey "\e[8~" end-of-line        # End rxvt
-endif
-```
-8. Update shell config: `source ~/.cshrc`
-9. Check for base operating system updates: `sudo freebsd-update fetch install`, restarting with `sudo shutdown -r now` if kernel updates were installed
-10. Set up automatic checking for base operating system software updates:
+6. Check for base operating system updates: `sudo freebsd-update fetch install`, restarting with `sudo shutdown -r now` if kernel updates were installed
+7. Set up automatic checking for base operating system software updates:
     - open the crontab file: `sudo vim /etc/crontab`
     - append the following line: `@daily root freebsd-update -t freebsd cron`
     - that will check for updates daily and notify the freebsd user
     - check for notifications with: `mail`
     - if there are updates available, install them with `sudo freebsd-update install`
     - remember to restart after kernel updates!
-11. Fetch the ports tree: `sudo portsnap fetch extract` (one-time setup)
-12. Check for package updates:
+8. Set up the firewall:
+    - `sudo sysrc firewall_enable="yes"`
+    - `sudo sysrc firewall_quiet="yes"`
+    - `sudo sysrc firewall_type="workstation"`
+    - `sudo sysrc firewall_myservices="ssh http https"`
+    - `sudo sysrc firewall_allowservices="any"`
+    - `sudo sysrc firewall_logdeny="yes"`
+    - `sudo service ipfw start`
+9. Set up the server's timezone:
+    - `sudo tzsetup`
+    - `sudo sysrc ntpd_enable="yes"`
+    - `sudo sysrc ntpd_sync_on_start="yes"`
+    - `sudo service ntpd start`
+10. Fetch the ports tree: `sudo portsnap fetch extract` (one-time setup)
+11. Check for package updates:
     - update the ports tree: `sudo portsnap fetch update`
     - fetch most recent package database information: `sudo pkg update`
     - run `pkg version -vRL=` for available package updates
     - check the notes before updating: `less /usr/ports/UPDATING`
     - proceed with updating packages: `sudo pkg upgrade`
-13. Package management:
+12. Package management:
     - finding packages: `pkg search <name>`
     - installing packages: `sudo pkg install <name>
     - after installing package a package, run `rehash` to update `PATH`
@@ -53,7 +46,21 @@ endif
     - removing unused dependencies: `sudo pkg autoremove`
     - list installed packages: `pkg info`
     - check for security vulnerabilities in installed packages: `pkg audit -F`
-14. Service management:
+13. Service management:
     - enabling services: `sudo sysrc <name>_enable=yes` (this will append to /etc/rc.conf)
     - to enable a service means auto-starting on boot, as well as allowing users to start it
     - starting services: `sudo service <name> start` (service must have been enabled first)
+14. Install required packages:
+`sudo pkg install git`
+sudo pkg install bash python36 apache24 ap24-mod_wsgi4 py27-virtualenv postgresql96-server
+15. Set up git:
+    - choose the name that will be associated with commits: `git config --global user.name "<name>"`
+    - choose the email associated with the Github account: `git config --global user.email "<email>"`
+    - choose the default editor: `git config --global core.editor "<editor>"`
+16. Set up bash:
+    - make sure bash is installed: `which bash`
+    - change default shell to bash: `chsh`
+    - specify `/usr/local/bin/bash` as your shell
+    - log out and log back in
+17. Set up Postgres:
+    - `sudo sysrc postgresql_enable="yes"`
