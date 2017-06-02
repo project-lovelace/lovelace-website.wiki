@@ -89,3 +89,7 @@ sudo pkg install bash python36 apache24 ap24-mod_wsgi4 py27-virtualenv postgresq
     - `sudo chown -R freebsd ./lovelace-website`
     - `cd ./lovelace-website`
     - `make prepare-venv`
+    - `nano ./src/lovelace/settings.py` (paste production password)
+    - `source env/bin/activate`
+    - `cd ./src`
+    - `python manage.py migrate` (if db is empty)
