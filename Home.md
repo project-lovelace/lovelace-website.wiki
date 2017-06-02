@@ -64,3 +64,28 @@ sudo pkg install bash python36 apache24 ap24-mod_wsgi4 py27-virtualenv postgresq
     - log out and log back in
 17. Set up Postgres:
     - `sudo sysrc postgresql_enable="yes"`
+    - `sudo /usr/local/etc/rc.d/postgresql initdb`
+    - `sudo vim /var/db/postgres/data96/postgresql.conf`
+        - `listen_addresses = 'localhost'`
+        - `port = 5432`
+    - `sudo service postgresql start`
+    - `sudo su - postgres`
+    - `psql`
+        - `CREATE DATABASE projectlovelace;`
+        - `CREATE USER admin WITH PASSWORD '<password>';`
+        - `ALTER ROLE admin SET client_encoding TO 'utf8';`
+        - `ALTER ROLE admin SET default_transaction_isolation TO 'read committed';`
+        - `ALTER ROLE admin SET timezone TO 'UTC';` (confirm that Django setting USE_TZ is 'True')
+        - `GRANT ALL PRIVILEGES ON DATABASE projectlovelace TO admin;`
+        - ``
+        - `\q`
+    - `exit`
+18. Set up Apache:
+    - `sudo sysrc apache24_enable="yes"`
+18.
+- `sudo mkdir /usr/local/www/apache24/data/`
+    - `cd /usr/local/www/apache24/data/`
+    - `sudo git clone https://github.com/project-lovelace/lovelace-website.git`
+    - `sudo chown -R freebsd ./lovelace-website`
+    - `cd ./lovelace-website`
+    - `make prepare-venv`
