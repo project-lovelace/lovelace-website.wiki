@@ -5,10 +5,10 @@ Welcome to the lovelace-website wiki!
 2. Log into the server: `ssh freebsd@<server_ip>`
 3. Set up a password for the root user: `su root` then `passwd`
 4. Set up a password for the freebsd user: as root, run `passwd freebsd` then `exit`
-5. Disable SSH access for the root user:
-    - open the SSHd condig: `sudo vim /etv/ssh/sshd_config`
+5. Disable password-authenticated SSH access for the root user:
+    - open the SSH daemon configuration: `sudo vim /etv/ssh/sshd_config`
     - update the following line to read: `PermitRootLogin without-password`
-    - restart SSHd: `sudo service sshd restart`
+    - restart the SSH daemon: `sudo service sshd restart`
 6. Check for base operating system updates: `sudo freebsd-update fetch install`, restarting with `sudo shutdown -r now` if kernel updates were installed
 7. Set up automatic checking for base operating system software updates:
     - open the crontab file: `sudo vim /etc/crontab`
