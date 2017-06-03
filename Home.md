@@ -62,7 +62,7 @@ sudo pkg install bash python36 apache24 ap24-mod_wsgi4 py27-virtualenv postgresq
     - change default shell to bash: `chsh`
     - specify `/usr/local/bin/bash` as your shell
     - log out and log back in
-17. Set up Postgres:
+17. Set up PostgreSQL:
     - `sudo sysrc postgresql_enable="yes"`
     - `sudo /usr/local/etc/rc.d/postgresql initdb`
     - `sudo vim /var/db/postgres/data96/postgresql.conf`
@@ -80,10 +80,7 @@ sudo pkg install bash python36 apache24 ap24-mod_wsgi4 py27-virtualenv postgresq
         - ``
         - `\q`
     - `exit`
-18. Set up Apache:
-    - `sudo sysrc apache24_enable="yes"`
-18.
-- `sudo mkdir /usr/local/www/apache24/data/`
+18. Set up Django:
     - `cd /usr/local/www/apache24/data/`
     - `sudo git clone https://github.com/project-lovelace/lovelace-website.git`
     - `sudo chown -R freebsd ./lovelace-website`
@@ -93,3 +90,13 @@ sudo pkg install bash python36 apache24 ap24-mod_wsgi4 py27-virtualenv postgresq
     - `source env/bin/activate`
     - `cd ./src`
     - `python manage.py migrate` (if db is empty)
+19. Set up Apache:
+    - `sudo sysrc apache24_enable="yes"`
+- `sudo vim /usr/local/etc/apache24/Includes/httpd.conf`
+    - `sudo vim /usr/local/etc/apache24/httpd.conf`
+        - ``
+        - ``
+        - ``
+        - ``
+        - ``
+        - ``
