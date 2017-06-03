@@ -80,23 +80,59 @@ sudo pkg install bash python36 apache24 ap24-mod_wsgi4 py27-virtualenv postgresq
         - ``
         - `\q`
     - `exit`
-18. Set up Django:
+18. Set up Apache:
+    - `sudo sysrc apache24_enable="yes"`
+    - `sudo kldload accf_http`
+    - `sudo sysrc accf_http_load="yes"`
+    - `sudo vim /usr/local/etc/apache24/httpd.conf`
+        - under `# Third party modules`, make sure mod_wsgi is loaded:
+        - `LoadModule wsgi_module libexec/apache24/mod_wsgi.so`
+        - at the bottom of the file, make sure the following line is present:
+        - `Include etc/apache24/Includes/*.conf`
+    - `sudo vim /usr/local/etc/apache24/Includes/projectlovelace.conf` and paste the following:
+
+        ```apache
+        # Settings
+        ServerName www.projectlovelace.net
+        
+        ## Default overrides
+        ServerSignature Off
+        ServerTokens Prod
+        Timeout 30
+        
+        <VirtualHost *:80>
+        
+            WSGIDaemonProcess www.projectlovelace.net python-path=/usr/local/www/apache24/data/lovelace-website/src:/usr/local/www/apache24/data/lovelace-website/env/lib/python3.6/site-packages/
+            WSGIProcessGroup www.projectlovelace.net
+            WSGIScriptAlias / /usr/local/www/apache24/data/lovelace-website/src/lovelace/wsgi.py
+        
+            Alias /static /usr/local/www/apache24/data/lovelace-website/src/prod_static
+            <Directory /usr/local/www/apache24/data/lovelace-website/src/prod_static>
+                Require all granted
+            </Directory>
+        
+            <Directory /usr/local/www/apache24/data/lovelace-website/src/lovelace>
+                <Files wsgi.py>
+                Require all granted
+                </Files>
+            </Directory>
+        
+        </VirtualHost>
+        ```
+19. Set up mod_wsgi:
+    - `cd /usr/ports/www/mod_wsgi4`
+    - `sudo vim ./Makefile`
+        - `CONFIGURE_ARGS+=--with-apxs="${APXS}" --with-python="/usr/local/bin/python3.6"`
+    - `sudo make` (enable all options)
+    - `sudo make install`
+20. Set up the website:
     - `cd /usr/local/www/apache24/data/`
     - `sudo git clone https://github.com/project-lovelace/lovelace-website.git`
     - `sudo chown -R freebsd ./lovelace-website`
     - `cd ./lovelace-website`
     - `make prepare-venv`
-    - `nano ./src/lovelace/settings.py` (paste production password)
+    - `nano ./src/lovelace/settings.py` (paste password, secret key, turn off debug)
     - `source env/bin/activate`
     - `cd ./src`
-    - `python manage.py migrate` (if db is empty)
-19. Set up Apache:
-    - `sudo sysrc apache24_enable="yes"`
-- `sudo vim /usr/local/etc/apache24/Includes/httpd.conf`
-    - `sudo vim /usr/local/etc/apache24/httpd.conf`
-        - ``
-        - ``
-        - ``
-        - ``
-        - ``
-        - ``
+    - `python manage.py migrate` (if db is empty)`
+    - `python manage.py collectstatic`
