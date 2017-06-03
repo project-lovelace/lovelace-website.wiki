@@ -1,10 +1,10 @@
 Welcome to the lovelace-website wiki!
 
 ## Setting up a FreeBSD server on DigitalOcean
-1. Create a FreeBSD 11.0 server on DigitalOcean
+1. Create a FreeBSD 11.0 droplet on DigitalOcean
 2. Log into the server: `ssh freebsd@<server_ip>`
-3. Set up a password for the root user: `su root` then `passwd`
-4. Set up a password for the freebsd user: as root, run `passwd freebsd` then `exit`
+3. (Optional) Set up a password for the root user: `su root` then `passwd`
+4. (Optional) Set up a password for the freebsd user: as root, run `passwd freebsd` then `exit`
 5. Disable password-authenticated SSH access for the root user:
     - open the SSH daemon configuration: `sudo vim /etv/ssh/sshd_config`
     - update the following line to read: `PermitRootLogin without-password`
@@ -51,8 +51,7 @@ Welcome to the lovelace-website wiki!
     - to enable a service means auto-starting on boot, as well as allowing users to start it
     - starting services: `sudo service <name> start` (service must have been enabled first)
 14. Install required packages:
-`sudo pkg install git`
-sudo pkg install bash python36 apache24 ap24-mod_wsgi4 py27-virtualenv postgresql96-server
+    - sudo pkg install bash vim-lite python36 apache24 py27-virtualenv postgresql96-server
 15. Set up git:
     - choose the name that will be associated with commits: `git config --global user.name "<name>"`
     - choose the email associated with the Github account: `git config --global user.email "<email>"`
@@ -61,7 +60,7 @@ sudo pkg install bash python36 apache24 ap24-mod_wsgi4 py27-virtualenv postgresq
     - make sure bash is installed: `which bash`
     - change default shell to bash: `chsh`
     - specify `/usr/local/bin/bash` as your shell
-    - log out and log back in
+    - log out and log back in for changes to take effect
 17. Set up PostgreSQL:
     - `sudo sysrc postgresql_enable="yes"`
     - `sudo /usr/local/etc/rc.d/postgresql initdb`
@@ -77,7 +76,6 @@ sudo pkg install bash python36 apache24 ap24-mod_wsgi4 py27-virtualenv postgresq
         - `ALTER ROLE admin SET default_transaction_isolation TO 'read committed';`
         - `ALTER ROLE admin SET timezone TO 'UTC';` (confirm that Django setting USE_TZ is 'True')
         - `GRANT ALL PRIVILEGES ON DATABASE projectlovelace TO admin;`
-        - ``
         - `\q`
     - `exit`
 18. Set up Apache:
@@ -90,7 +88,6 @@ sudo pkg install bash python36 apache24 ap24-mod_wsgi4 py27-virtualenv postgresq
         - at the bottom of the file, make sure the following line is present:
         - `Include etc/apache24/Includes/*.conf`
     - `sudo vim /usr/local/etc/apache24/Includes/projectlovelace.conf` and paste the following:
-
         ```apache
         # Settings
         ServerName www.projectlovelace.net
@@ -134,5 +131,6 @@ sudo pkg install bash python36 apache24 ap24-mod_wsgi4 py27-virtualenv postgresq
     - `nano ./src/lovelace/settings.py` (paste password, secret key, turn off debug)
     - `source env/bin/activate`
     - `cd ./src`
-    - `python manage.py migrate` (if db is empty)`
+    - `python manage.py migrate` (if the database is empty)
     - `python manage.py collectstatic`
+21. Start Apache: `sudo service apache24 start`
