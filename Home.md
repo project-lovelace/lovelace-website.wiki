@@ -124,11 +124,10 @@ Welcome to the lovelace-website wiki!
     - `sudo sysrc engine_enable="yes"` (enable the service)
     - `sudo service engine start` (confirm the engine is working)
 22. Set up monit:
-    - install monit: `sudo pkg install monit`
-    - enable the service: `sudo sysrc monit_enable="yes"`
-    - `sudo cp /usr/local/etc/monitrc.sample /usr/local/etc/monitrc`
-    - `sudo vim /usr/local/etc/monitrc` then copy-paste [this gist](https://gist.github.com/basimr/7a4fcf72fafe75cfb3532b76e8333e6d)
-    - confirm that the file's syntax is OK: `sudo monit -t`
-    - start monit: `sudo service monit start`
-    - check the status of monitor services: `sudo monit status`
-    - start monitored services: `sudo monit start all` 
+    - `sudo pkg install monit`
+    - `sudo sysrc monit_enable="yes"` (enable the service)
+    - `sudo vim /usr/local/etc/monitrc` (copy [this gist](https://gist.github.com/basimr/7a4fcf72fafe75cfb3532b76e8333e6d))
+    - `sudo monit -t` (confirm the file's syntax is OK)
+    - `sudo service monit start`
+    - `sudo monit status` (check status of monitored services)
+    - `sudo monit start all` (start monitored services)
