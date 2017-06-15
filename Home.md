@@ -51,15 +51,14 @@ Welcome to the lovelace-website wiki!
     - to enable a service means auto-starting on boot, as well as allowing users to start it
     - starting services: `sudo service <name> start` (service must have been enabled first)
 14. Install required packages:
-    - sudo pkg install bash vim-lite python36 apache24 py27-virtualenv postgresql96-server
+    - `sudo pkg install bash vim-lite python36 apache24 py27-virtualenv postgresql96-server`
 15. Set up git:
-    - choose the name that will be associated with commits: `git config --global user.name "<name>"`
-    - choose the email associated with the Github account: `git config --global user.email "<email>"`
-    - choose the default editor: `git config --global core.editor "<editor>"`
+    - `git config --global user.name "<name>"` (name associated with commits)
+    - `git config --global user.email "<email>"` (email associated with Github account)
+    - `git config --global core.editor "<editor>"` (default editor)
 16. Set up bash:
-    - make sure bash is installed: `which bash`
-    - change default shell to bash: `chsh`
-    - specify `/usr/local/bin/bash` as your shell
+    - `which bash` (confirm bash is installed)
+    - `chsh` (change shell to `/usr/local/bin/bash`)
     - log out and log back in for changes to take effect
 17. Set up PostgreSQL:
     - `sudo sysrc postgresql_enable="yes"` (enable the service)
@@ -68,20 +67,20 @@ Welcome to the lovelace-website wiki!
         - `listen_addresses = 'localhost'`
         - `port = 5432`
         - `external_pid_file = '/var/run/postgresql.pid'`
-    - `sudo vim /usr/local/etc/rc.d/postgresql` (insert after `load_rc_config postgresql` to automatically create a PID file):
+    - `sudo vim /usr/local/etc/rc.d/postgresql` (insert after `load_rc_config postgresql` to automatically create a PID file when PostgreSQL is launched):
         ```bash
         touch /var/run/postgresql.pid
         chown postgres:postgres /var/run/postgresql.pid
         chmod 644 /var/run/postgresql.pid
         ```
     - `sudo service postgresql start`
-    - `sudo su - postgres`
+    - `sudo su - postgres` (must use `postgres` user when using the database)
     - `psql`
         - `CREATE DATABASE projectlovelace;`
         - `CREATE USER admin WITH PASSWORD '<password>';`
         - `ALTER ROLE admin SET client_encoding TO 'utf8';`
         - `ALTER ROLE admin SET default_transaction_isolation TO 'read committed';`
-        - `ALTER ROLE admin SET timezone TO 'UTC';` (confirm that Django setting USE_TZ is 'True')
+        - `ALTER ROLE admin SET timezone TO 'UTC';` (confirm that Django setting USE_TZ is `True`)
         - `GRANT ALL PRIVILEGES ON DATABASE projectlovelace TO admin;`
         - `\q`
     - `exit`
