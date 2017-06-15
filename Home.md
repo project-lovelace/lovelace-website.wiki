@@ -67,7 +67,15 @@ Welcome to the lovelace-website wiki!
     - `sudo vim /var/db/postgres/data96/postgresql.conf`
         - `listen_addresses = 'localhost'`
         - `port = 5432`
-        - `external_pid_file = '/var/run/postgres.pid'`
+        - `external_pid_file = '/var/run/postgresql.pid'`
+    - automatically create a PID file for Postgres to use:
+        - `sudo vim /usr/local/etc/rc.d/postgresql`
+        - insert the following after `load_rc_config postgresql`:
+        ```bash
+        touch /var/run/postgresql.pid
+        chown postgres:postgres /var/run/postgresql.pid
+        chmod 644 /var/run/postgresql.pid
+        ```
     - `sudo service postgresql start`
     - `sudo su - postgres`
     - `psql`
