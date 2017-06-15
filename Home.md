@@ -88,64 +88,44 @@ Welcome to the lovelace-website wiki!
         - `\q`
     - `exit`
 18. Set up Apache:
-    - `sudo sysrc apache24_enable="yes"`
-    - `sudo kldload accf_http`
-    - `sudo sysrc accf_http_load="yes"`
+    - `sudo kldload accf_http` (we need this module for our Apache configuration)
+    - `sudo sysrc accf_http_load="yes"` (load the module at boot-time)
     - `sudo vim /usr/local/etc/apache24/httpd.conf`
-        - under `# Third party modules`, make sure mod_wsgi is loaded:
-        - `LoadModule wsgi_module libexec/apache24/mod_wsgi.so`
-        - at the bottom of the file, make sure the following line is present:
-        - `Include etc/apache24/Includes/*.conf`
-    - `sudo vim /usr/local/etc/apache24/Includes/projectlovelace.conf` and paste the following:
-        ```apache
-        # Settings
-        ServerName www.projectlovelace.net
-        
-        ## Default overrides
-        ServerSignature Off
-        ServerTokens Prod
-        Timeout 30
-        
-        <VirtualHost *:80>
-        
-            WSGIDaemonProcess www.projectlovelace.net python-path=/usr/local/www/apache24/data/lovelace-website/src:/usr/local/www/apache24/data/lovelace-website/env/lib/python3.6/site-packages/
-            WSGIProcessGroup www.projectlovelace.net
-            WSGIScriptAlias / /usr/local/www/apache24/data/lovelace-website/src/lovelace/wsgi.py
-        
-            Alias /static /usr/local/www/apache24/data/lovelace-website/src/prod_static
-            <Directory /usr/local/www/apache24/data/lovelace-website/src/prod_static>
-                Require all granted
-            </Directory>
-        
-            <Directory /usr/local/www/apache24/data/lovelace-website/src/lovelace>
-                <Files wsgi.py>
-                Require all granted
-                </Files>
-            </Directory>
-        
-        </VirtualHost>
-        ```
+        - `LoadModule wsgi_module libexec/apache24/mod_wsgi.so` (confirm mod_wsgi is loaded)
+        - `Include etc/apache24/Includes/*.conf` (confirm this line is present at the bottom)
+    - `sudo vim /usr/local/etc/apache24/Includes/projectlovelace.conf` (copy [this gist]
+(https://gist.github.com/basimr/266343d5803c8d92e007ef5799b162de))
+    - `sudo sysrc apache24_enable="yes"` (enable the service)
 19. Set up mod_wsgi:
     - `cd /usr/ports/www/mod_wsgi4`
-    - `sudo vim ./Makefile`
-        - `CONFIGURE_ARGS+=--with-apxs="${APXS}" --with-python="/usr/local/bin/python3.6"`
-    - `sudo make` (enable all options)
+    - `sudo vim ./Makefile` (we need to point to Python 3.6...)
+    - `CONFIGURE_ARGS+=--with-apxs="${APXS}" --with-python="/usr/local/bin/python3.6"` (...by changing this line)
+    - `sudo make`
     - `sudo make install`
 20. Set up the website:
-    - `cd /usr/local/www/apache24/data/`
+    - `cd /usr/local/www/apache24/data/` (files are served from here)
     - `sudo git clone https://github.com/project-lovelace/lovelace-website.git`
     - `sudo chown -R freebsd ./lovelace-website`
     - `cd ./lovelace-website`
-    - `make prepare-venv`
-    - `nano ./src/lovelace/settings.py` (paste password, secret key, turn off debug)
-    - `source env/bin/activate`
+    - `make prepare-venv` (set up the virtual environment)
+    - `nano ./src/lovelace/settings.py` (paste password, secret key, and turn off debug)
+    - `source env/bin/activate` (enter the virtual environment)
     - `cd ./src`
-    - `python manage.py migrate` (if the database is empty)
-    - `python manage.py collectstatic`
-21. Start Apache: `sudo service apache24 start`
+    - `python manage.py migrate` (do this if DB is empty to set up our tables)
+    - `python manage.py collectstatic` (collect static files so Apache can serve them)
+    - `sudo service apache24 start`
+21. Set up the Engine:
+    - `cd ~` (engine installation location)
+    - `git clone https://github.com/project-lovelace/lovelace-engine.git`
+    - `cd ~/lovelace-engine`
+    - `make prepare-venv` (set up the virtual environment)
+    - `sudo vim /usr/local/etc/rc.d/engine` (copy [this gist](https://gist.github.com/basimr/b0fd511303231e4dbf4233c18047f061) to set up a FreeBSD service for the engine) 
+    - `sudo chmod 555 /usr/local/etc/rc.d/engine`
+    - `sudo sysrc engine_enable="yes"` (enable the service)
+    - `sudo service engine start` (confirm the engine is working)
 22. Set up monit:
     - install monit: `sudo pkg install monit`
-    - enable the monit service: `sudo sysrc monit_enable="yes"`
+    - enable the service: `sudo sysrc monit_enable="yes"`
     - `sudo cp /usr/local/etc/monitrc.sample /usr/local/etc/monitrc`
     - `sudo vim /usr/local/etc/monitrc` then copy-paste [this gist](https://gist.github.com/basimr/7a4fcf72fafe75cfb3532b76e8333e6d)
     - confirm that the file's syntax is OK: `sudo monit -t`
