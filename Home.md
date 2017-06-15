@@ -146,4 +146,9 @@ Welcome to the lovelace-website wiki!
 22. Set up monit:
     - install monit: `sudo pkg install monit`
     - enable the monit service: `sudo sysrc monit_enable="yes"`
-    - 
+    - `sudo cp /usr/local/etc/monitrc.sample /usr/local/etc/monitrc`
+    - `sudo vim /usr/local/etc/monitrc` then copy-paste [this gist](https://gist.github.com/basimr/7a4fcf72fafe75cfb3532b76e8333e6d)
+    - confirm that the file's syntax is OK: `sudo monit -t`
+    - start monit: `sudo service monit start`
+    - check the status of monitor services: `sudo monit status`
+    - start monitored services: `sudo monit start all` 
