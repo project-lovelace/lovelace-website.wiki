@@ -62,15 +62,13 @@ Welcome to the lovelace-website wiki!
     - specify `/usr/local/bin/bash` as your shell
     - log out and log back in for changes to take effect
 17. Set up PostgreSQL:
-    - `sudo sysrc postgresql_enable="yes"`
-    - `sudo /usr/local/etc/rc.d/postgresql initdb`
+    - `sudo sysrc postgresql_enable="yes"` (enable the service)
+    - `sudo /usr/local/etc/rc.d/postgresql initdb` (initialize the database)
     - `sudo vim /var/db/postgres/data96/postgresql.conf`
         - `listen_addresses = 'localhost'`
         - `port = 5432`
         - `external_pid_file = '/var/run/postgresql.pid'`
-    - automatically create a PID file for PostgreSQL to use:
-        - `sudo vim /usr/local/etc/rc.d/postgresql`
-        - insert the following after `load_rc_config postgresql`:
+    - `sudo vim /usr/local/etc/rc.d/postgresql` (insert after `load_rc_config postgresql` to automatically create a PID file):
         ```bash
         touch /var/run/postgresql.pid
         chown postgres:postgres /var/run/postgresql.pid
@@ -92,9 +90,8 @@ Welcome to the lovelace-website wiki!
     - `sudo sysrc accf_http_load="yes"` (load the module at boot-time)
     - `sudo vim /usr/local/etc/apache24/httpd.conf`
         - `LoadModule wsgi_module libexec/apache24/mod_wsgi.so` (confirm mod_wsgi is loaded)
-        - `Include etc/apache24/Includes/*.conf` (confirm this line is present at the bottom)
-    - `sudo vim /usr/local/etc/apache24/Includes/projectlovelace.conf` (copy [this gist]
-(https://gist.github.com/basimr/266343d5803c8d92e007ef5799b162de))
+        - `Include etc/apache24/Includes/*.conf` (confirm this is present at the bottom)
+    - `sudo vim /usr/local/etc/apache24/Includes/projectlovelace.conf` (copy [this gist](https://gist.github.com/basimr/266343d5803c8d92e007ef5799b162de))
     - `sudo sysrc apache24_enable="yes"` (enable the service)
 19. Set up mod_wsgi:
     - `cd /usr/ports/www/mod_wsgi4`
