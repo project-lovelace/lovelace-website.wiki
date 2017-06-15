@@ -67,6 +67,7 @@ Welcome to the lovelace-website wiki!
     - `sudo vim /var/db/postgres/data96/postgresql.conf`
         - `listen_addresses = 'localhost'`
         - `port = 5432`
+        - `external_pid_file = '/var/run/postgres.pid'`
     - `sudo service postgresql start`
     - `sudo su - postgres`
     - `psql`
@@ -134,3 +135,7 @@ Welcome to the lovelace-website wiki!
     - `python manage.py migrate` (if the database is empty)
     - `python manage.py collectstatic`
 21. Start Apache: `sudo service apache24 start`
+22. Set up monit:
+    - install monit: `sudo pkg install monit`
+    - enable the monit service: `sudo sysrc monit_enable="yes"`
+    - 
