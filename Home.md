@@ -51,7 +51,7 @@ Welcome to the lovelace-website wiki!
     - to enable a service means auto-starting on boot, as well as allowing users to start it
     - starting services: `sudo service <name> start` (service must have been enabled first)
 14. Install required packages:
-    - `sudo pkg install bash vim-lite apache24 py27-virtualenv postgresql96-server`
+    - `sudo pkg install bash vim-lite python36 apache24 py27-virtualenv postgresql96-server`
 15. Set up git:
     - `git config --global user.name "<name>"` (name associated with commits)
     - `git config --global user.email "<email>"` (email associated with Github account)
