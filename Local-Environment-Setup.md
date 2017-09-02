@@ -12,10 +12,9 @@ The following instructions assume you are using Ubuntu.
 5. Install Postgres:
     * `sudo apt-get install postgresql postgresql-contrib`
     * recommended web interface: `sudo apt-get install pgadmin3`
-    * change to `postgres` user to access the database: `sudo su - postgres`
-    * enter the database: `psql`
+    * enter the database as the `postgres` user: `sudo su - postgres psql`
     * set your own password for the `postgres` database role: `\password postgres`
-    * set up the database for Lovelace:
+    * set up the database:
         * `CREATE DATABASE projectlovelace;`
         * `CREATE USER admin WITH PASSWORD 'foobar';`
         * `ALTER ROLE admin SET client_encoding TO 'utf8';`
@@ -23,7 +22,6 @@ The following instructions assume you are using Ubuntu.
         * `ALTER ROLE admin SET timezone TO 'UTC';` (confirm that Django setting USE_TZ is `True`)
         * `GRANT ALL PRIVILEGES ON DATABASE projectlovelace TO admin;`
         * `\q`
-    * return to your user: `exit`
 6. Clone the lovelace-website repo:
     * `cd dir-of-your-choice`
     * `git clone https://github.com/project-lovelace/lovelace-website.git`
