@@ -22,6 +22,7 @@ The following instructions assume you are using Ubuntu.
         * `ALTER ROLE admin SET timezone TO 'UTC';` (confirm that Django setting USE_TZ is `True`)
         * `GRANT ALL PRIVILEGES ON DATABASE projectlovelace TO admin;`
         * `\q`
+    * start Postgres on login: `sudo systemctl enable postgresql`
 6. Clone the lovelace-website repo:
     * `cd dir-of-your-choice`
     * `git clone https://github.com/project-lovelace/lovelace-website.git`
