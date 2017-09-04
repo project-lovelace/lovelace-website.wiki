@@ -11,7 +11,7 @@ The following instructions assume you are using Ubuntu.
 4. Install virtualenv: `sudo apt install virtualenv`
 5. Install Postgres:
     * `sudo apt-get install postgresql postgresql-contrib`
-    * recommended web interface: `sudo apt-get install pgadmin3`
+    * recommended GUI: `sudo apt-get install pgadmin3`
     * enter the database as the `postgres` user: `sudo su - postgres psql`
     * set your own password for the `postgres` database role: `\password postgres`
     * set up the database:
