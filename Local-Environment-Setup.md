@@ -29,9 +29,14 @@ The following instructions assume you are using Ubuntu.
     * `cd lovelace-website`
 7. Download dependencies and create the virtual Python environment: `make prepare-venv`
 8. Activate the virtual environment: `source env/bin/activate`
-9. Start the development web server:
+9. Set up the development web server:
     * `cd src`
-    * `python manage.py runserver`
+    * create necessary tables in the database: `python manage.py migrate`
+    * download sample data: https://gist.github.com/basimr/8398cc6272678180e77335603e156bd2
+    * import the sample data: `python manage.py loaddata dump.json`
+    * start the development web server: `python manage.py runserver`
+    * check out the website: http://localhost:8000
+    * check out the Django admin: http://localhost:8000/admin (admin / foobaradmin)
 10. Install PyCharm Community:
     * download: https://www.jetbrains.com/pycharm/download/#section=linux
     * follow installation instruction on the JetBrains website
