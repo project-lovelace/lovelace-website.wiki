@@ -3,11 +3,11 @@ The following instructions assume you are using Ubuntu.
 1. Ensure Python 3.6 is installed: `python3.6 -V`
 2. Installing Python 3.6 on Ubuntu >16.04:
     * `sudo apt-get update`
-    * `sudo apt-get install python3.6`
+    * `sudo apt-get install python3.6 python3-dev`
 3. Installing Python 3.6 on Ubuntu 16.04:
     * `sudo add-apt-repository ppa:jonathonf/python-3.6`
     * `sudo apt-get update`
-    * `sudo apt-get install python3.6`
+    * `sudo apt-get install python3.6 python3-dev`
 4. Install virtualenv: `sudo apt install virtualenv`
 5. Install Postgres:
     * `sudo apt-get install postgresql postgresql-contrib`
