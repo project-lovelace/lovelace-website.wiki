@@ -1,6 +1,10 @@
 Welcome to the lovelace-website wiki!
 
-## Setting up a FreeBSD server on DigitalOcean
+## Setting up on an Ubuntu 18.04 server on DigitalOcean
+
+TODO
+
+## Setting up on a FreeBSD server on DigitalOcean
 1. Create a FreeBSD 11.0 droplet on DigitalOcean
 2. Log into the server: `ssh freebsd@<server_ip>`
 3. (Optional) Set up a password for the root user: `su root` then `passwd`
